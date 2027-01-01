@@ -5,7 +5,7 @@
  *
  * @private
  */
-export const numberMatch = /^(\d+\.?\d*)$/;
+export const numberMatch = /^(-?\d+\.?\d*)$/;
 
 /**
  * RegEx pattern that matches a string
@@ -22,7 +22,7 @@ export const numberMatch = /^(\d+\.?\d*)$/;
  *
  * @private
  */
-export const unitValueMatch = /^(\d+\.?\d*)\s?([^\s\d\.].*)$/;
+export const unitValueMatch = /^(-?\d+\.?\d*)\s?([^\s\d\.].*)$/;
 
 /**
  * Used to toggle a 1 to a 2 or a 2 to a 1.

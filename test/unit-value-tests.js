@@ -3,6 +3,17 @@ import { getValuesAndUnits } from "../lib/unit-value";
 import UnitValue from "../lib";
 import UnitsError from "../lib/units-error";
 
+describe("negative values", () => {
+  it("parses signed values with attached or supplied units", () => {
+    expect(UnitValue.parse("-12.5px").value).to.equal(-12.5);
+    expect(UnitValue.parse("-3 em").units).to.equal("em");
+    expect(UnitValue.parse(-2, "px").value).to.equal(-2);
+    expect(UnitValue.parse("-4", "%").value).to.equal(-4);
+    expect(() => UnitValue.parse("-5")).to.throw(UnitsError);
+    expect(() => UnitValue.parse("--2px")).to.throw(TypeError);
+  });
+});
+
 describe("getValuesAndUnits", () => {
   // TODO positive tests? theoretically the math helpers cover that
 
